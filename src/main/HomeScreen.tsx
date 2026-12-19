@@ -8,7 +8,7 @@ import {
   TouchableWithoutFeedback,
 } from 'react-native';
 import VoiceToText from '../../VoiceToText';
-import {processTextWithTogetherAI} from '../utils/togetherAi';
+import {processTextWithAI} from '../utils/aiClient';
 import {addExpenseDetail} from './ExpenseDetailReport/expenseDetailDatabase';
 import {formatDate} from '../utils/utils';
 
@@ -24,7 +24,7 @@ export default function HomeScreen() {
     setLoading(true);
     setLogs({ voiceText: text, aiResult: '', error: '' });
     try {
-      const jsonExpenseDetail = await processTextWithTogetherAI(text);
+      const jsonExpenseDetail = await processTextWithAI(text);
       setLogs(prev => ({ ...prev, aiResult: JSON.stringify(jsonExpenseDetail, null, 2) }));
       if (jsonExpenseDetail) {
         await addExpenseDetail(

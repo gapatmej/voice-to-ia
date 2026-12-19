@@ -2,7 +2,7 @@ import React, { createContext, useContext, useEffect, useState } from 'react';
 import SQLite from 'react-native-sqlite-storage';
 import { TABLE_EXPENSES } from '../src/configurations/expenses/expensesDatabase';
 import { TABLE_EXPENSES_DETAIL } from '../src/main/ExpenseDetailReport/expenseDetailDatabase';
-import { TABLE_CONFIGURATIONS, KEY_TOGETHER_AI_MODEL } from '../src/configurations/configurationsDatabase';
+import { TABLE_CONFIGURATIONS } from '../src/configurations/configurationsDatabase';
 
 SQLite.enablePromise(true);
 
@@ -116,14 +116,6 @@ async function createConfigurations() {
       );
     });
     console.log("Tabla 'Configurations' creada correctamente.");
-    
-    // Insert default model
-    await db.transaction(tx => {
-      tx.executeSql(
-        `INSERT OR IGNORE INTO ${TABLE_CONFIGURATIONS} (key, value) VALUES (?, ?);`,
-        [KEY_TOGETHER_AI_MODEL, 'deepseek-ai/DeepSeek-V3.1']
-      );
-    });
   } else {
     console.log("La tabla 'Configurations' ya existe.");
   }

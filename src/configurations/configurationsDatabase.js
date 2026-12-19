@@ -2,6 +2,8 @@ import { getDB } from '../../databaseUtil/DatabaseContext';
 
 export const TABLE_CONFIGURATIONS = "Configurations";
 export const KEY_TOGETHER_AI_MODEL = "TOGETHER_AI_MODEL";
+export const KEY_GROQ_MODEL = "GROQ_MODEL";
+export const KEY_GROQ_ENABLED = "GROQ_ENABLED";
 
 const db = getDB();
 

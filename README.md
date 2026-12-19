@@ -13,13 +13,16 @@ This is a new [**React Native**](https://reactnative.dev) project, bootstrapped 
 Before running the application, you need to set up the environment variables.
 
 1.  Create a file named `.env` in the root of the project.
-2.  Open the `.env` file and add the following line:
+2.  Open the `.env` file and add the following lines:
 
     ```
     TOGETHER_AI_API_KEY="YOUR_TOGETHER_AI_API_KEY"
+    GROQ_API_KEY="YOUR_GROQ_API_KEY"
     ```
 
-3.  Replace `"YOUR_TOGETHER_AI_API_KEY"` with your actual API key from Together AI.
+3.  Replace the placeholders with your actual API keys from Together AI and Groq. Together AI is used by default; Groq is used when the **Usar Groq** switch is enabled in the Configuration screen.
+
+After changing `.env`, restart Metro with `npm start -- --reset-cache` so the new values are picked up.
 
 The `.env` file is included in the `.gitignore`, so your API key will not be committed to the repository. 
 
